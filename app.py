@@ -73,19 +73,32 @@ st.markdown(
     }
     .block-container {
         max-width: 1140px;
-        padding-top: 2rem;
-        padding-bottom: 3rem;
+        padding-top: 3.2rem !important;
+        padding-bottom: 3rem !important;
     }
     #MainMenu {visibility: hidden;}
     footer {visibility: hidden;}
+    [data-testid="stToolbar"],
+    [data-testid="stDeployButton"] {
+        display: none !important;
+    }
     header[data-testid="stHeader"] {
-        background-color: #FFFFFF;
-        border-bottom: 1px solid #EAECEF;
+        background-color: transparent !important;
+        border-bottom: none !important;
+        height: 2.5rem !important;
     }
 
     section[data-testid="stSidebar"] {
         background-color: #FAFBFC;
         border-right: 1px solid #E2E8F0;
+    }
+    section[data-testid="stSidebar"] .block-container {
+        padding-top: 1.5rem !important;
+    }
+    /* hide +/- stepper buttons on sidebar number inputs so coordinates never truncate */
+    section[data-testid="stSidebar"] [data-testid="stNumberInputStepDown"],
+    section[data-testid="stSidebar"] [data-testid="stNumberInputStepUp"] {
+        display: none !important;
     }
 
     h1, h2, h3, h4 {
@@ -184,8 +197,9 @@ st.markdown(
     .wg-topbar {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
-        padding-bottom: 1rem;
+        align-items: center;
+        gap: 1.5rem;
+        padding-bottom: 1.1rem;
         border-bottom: 2px solid #1D2836;
         margin-bottom: 1.5rem;
     }
@@ -194,7 +208,7 @@ st.markdown(
         font-weight: 700;
         color: #1D2836;
         letter-spacing: -0.03em;
-        line-height: 1.1;
+        line-height: 1.15;
     }
     .wg-subtitle {
         font-size: 0.875rem;
@@ -206,6 +220,8 @@ st.markdown(
         font-size: 0.78rem;
         color: #5A6778;
         text-align: right;
+        flex-shrink: 0;
+        white-space: nowrap;
     }
 
     .wg-pill {
@@ -437,7 +453,12 @@ result = st.session_state.agent_result
 if result is None:
     status_pill = '<span class="wg-pill pill-standby">STANDBY</span>'
 elif st.session_state.hitl_decision == "APPROVED":
-    status_pill = '<span class="wg-pill pill-low">DISPATCHED</span>'
+    tg_ok = bool((st.session_state.telegram_response or {}).get("ok"))
+    status_pill = (
+        '<span class="wg-pill pill-low">DISPATCHED</span>'
+        if tg_ok
+        else '<span class="wg-pill pill-critical">DISPATCH FAILED</span>'
+    )
 elif st.session_state.hitl_decision == "REJECTED":
     status_pill = '<span class="wg-pill pill-standby">CANCELLED</span>'
 elif result["risk_assessment"]["risk_level"] == "HIGH / CRITICAL":
@@ -565,11 +586,12 @@ if result is not None:
         with c_left:
             for step in result["plan_steps"]:
                 cls = "wg-step-row wg-step-paused" if step["status"] == "paused_for_hitl" else "wg-step-row"
+                clean_detail = str(step["detail"]).replace("`", "")
                 st.markdown(
                     f"""
                     <div class="{cls}">
                         <div class="wg-step-head">0{step['step']} &mdash; {step['title']}</div>
-                        <div class="wg-step-detail">{step['detail']}</div>
+                        <div class="wg-step-detail">{clean_detail}</div>
                     </div>
                     """,
                     unsafe_allow_html=True,
