@@ -1,0 +1,41 @@
+{
+  "wadi_info": {
+    "name_en": "Wadi Rum Test Basin",
+    "name_ar": "وادي التجربة - حوض رم",
+    "sensor_id": "WG-SENS-042",
+    "channel_depth_cm": 250,
+    "bankfull_threshold_cm": 160
+  },
+  "scenarios": {
+    "normal": {
+      "label": "Normal Conditions",
+      "label_ar": "ظروف طبيعية",
+      "water_level_cm": 28.5,
+      "flow_rate_m3s": 0.45,
+      "soil_moisture_pct": 14.0,
+      "rate_of_rise_cm_per_hr": 0.5,
+      "sensor_status": "ONLINE",
+      "notes": "Dry-bed baseline with minimal trickle."
+    },
+    "moderate": {
+      "label": "Moderate Runoff",
+      "label_ar": "جريان متوسط",
+      "water_level_cm": 105.0,
+      "flow_rate_m3s": 6.8,
+      "soil_moisture_pct": 52.0,
+      "rate_of_rise_cm_per_hr": 18.0,
+      "sensor_status": "ONLINE",
+      "notes": "Elevated runoff from upstream catchment; monitor closely."
+    },
+    "critical": {
+      "label": "Heavy Rain / Flood Surge (Critical)",
+      "label_ar": "أمطار غزيرة / موجة سيول حرجة",
+      "water_level_cm": 195.0,
+      "flow_rate_m3s": 28.4,
+      "soil_moisture_pct": 89.0,
+      "rate_of_rise_cm_per_hr": 65.0,
+      "sensor_status": "ALERT_TRIGGERED",
+      "notes": "Rapidly rising surge exceeding bankfull threshold; immediate flash-flood danger."
+    }
+  }
+}
