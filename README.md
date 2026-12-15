@@ -106,7 +106,7 @@ cp .env.example .env
 | `TELEGRAM_CHAT_ID` | For Alerts | Target Telegram chat or channel ID. |
 | `TELEGRAM_BOT_TOKEN` | Direct API | Telegram Bot token from `@BotFather` (not needed if held by a Cloudflare Worker). |
 | `TELEGRAM_BASE_URL` | Optional | Defaults to `https://api.telegram.org`. Set your Cloudflare Worker URL if Telegram is blocked locally. |
-| `WORKER_API_SECRET` | Worker Relay | Bearer secret matching `WORKER_API_SECRET` in your Cloudflare Worker. |
+| `WORKER_API_SECRET` | Worker Relay | Bearer secret matching `env.WORKER_API_SECRET` in your Cloudflare Worker (`POST /send`). |
 
 ---
 
