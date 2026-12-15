@@ -194,7 +194,7 @@ def send_telegram_alert(
             data = {"raw_text": resp.text}
 
         return {
-            "ok": resp.ok and bool(data.get("ok", True)),
+            "ok": resp.ok and bool(data.get("ok", data.get("success", True))),
             "status_code": resp.status_code,
             "endpoint_used": redacted_endpoint,
             "response": data,
