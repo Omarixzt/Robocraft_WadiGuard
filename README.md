@@ -10,6 +10,35 @@ WadiGuard combines real-time meteorological forecasts (**Open-Meteo**), terrain 
 
 ---
 
+## Quick Start (How to Run)
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/Omarixzt/Robocraft_WadiGuard.git
+cd Robocraft_WadiGuard
+
+# 2. Create & activate virtual environment
+python -m venv .venv
+# Windows PowerShell:
+.\.venv\Scripts\Activate.ps1
+# macOS / Linux:
+# source .venv/bin/activate
+
+# 3. Install dependencies
+pip install -r requirements.txt
+
+# 4. Configure environment variables
+cp .env.example .env
+# (Optional) Add GEMINI_API_KEY and Telegram/Worker settings inside .env
+
+# 5. Launch the Streamlit app
+streamlit run app.py
+```
+
+Open `http://localhost:8501` in your browser.
+
+---
+
 ## Key Features
 
 - **AI Goal Planning & Tool Orchestration (`agent.py`):** Uses Gemini Function Calling (`gemini-3.5-flash-lite` with automatic multi-model failover, optional DeepSeek support, and deterministic fallback mode) to decompose Arabic or English monitoring goals.
