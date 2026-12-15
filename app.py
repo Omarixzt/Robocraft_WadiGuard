@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 from agent import run_wadiguard_agent
 from tools import DEFAULT_LATITUDE, DEFAULT_LONGITUDE, send_telegram_alert
 
-load_dotenv()
+load_dotenv(override=True)
 
 LOGO_PATH = Path(__file__).resolve().parent / "assets" / "logo.png"
 

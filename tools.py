@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import requests
+from dotenv import load_dotenv
 
 DEFAULT_LATITUDE = 30.5852
 DEFAULT_LONGITUDE = 36.2384
@@ -140,6 +141,8 @@ def send_telegram_alert(
     chat_id: str | None = None,
 ) -> dict[str, Any]:
     """Send an approved flash-flood alert via Telegram Bot API or Cloudflare Worker relay."""
+    # reload .env so credential updates apply without restarting Streamlit
+    load_dotenv(override=True)
     bot_token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
     target_chat_id = (chat_id or os.getenv("TELEGRAM_CHAT_ID", "")).strip()
     base_url = os.getenv("TELEGRAM_BASE_URL", "https://api.telegram.org").strip()
